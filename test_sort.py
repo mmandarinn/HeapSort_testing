@@ -1,10 +1,12 @@
+import os
 import unittest
 import subprocess
 
 # Класс, необходимый для тестирования
 class TestHeapSort(unittest.TestCase):
     def RunProgram(self, input_str):
-        res = subprocess.run(["./heap_sort.exe"], input=input_str, capture_output=True, text=True)
+        exe_file = "./heap_sort.exe" if os.name == "nt" else "./heap_sort"
+        res = subprocess.run([exe_file], input=input_str, capture_output=True, text=True)
         return res.stdout.strip()
 
 # обычная проверка сортировки на простом примере

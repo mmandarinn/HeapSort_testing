@@ -1,0 +1,33 @@
+name: Run HeapSort Unit Tests
+
+on:
+  push:
+    branches: [main, master]
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile C++ code (Ubuntu)
+        if: runner.os == 'Linux'
+        run: g++ main.cpp -o heap_sort
+
+      - name: Compile C++ code (Windows)
+        if: runner.os == 'Windows'
+        run: g++ main.cpp -o heap_sort.exe
+
+      - name: Run unit tests
+        run: python -m unittest test_sort.py
