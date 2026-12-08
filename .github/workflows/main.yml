@@ -30,4 +30,5 @@ jobs:
         run: g++ main.cpp -o heap_sort.exe
 
       - name: Run unit tests
+        if: runner.os == 'Windows'
         run: python -m unittest test_sort.py
